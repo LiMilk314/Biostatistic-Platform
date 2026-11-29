@@ -12,8 +12,10 @@ try {
     & .\.venv\Scripts\python.exe scripts/service_manager.py
     if ($LASTEXITCODE -ne 0) {
         Read-Host 'Startup failed. Read the error above. Press Enter to close'
+        exit 1
     }
 } catch {
     Write-Host $_ -ForegroundColor Red
     Read-Host 'Press Enter to close'
+    exit 1
 }
