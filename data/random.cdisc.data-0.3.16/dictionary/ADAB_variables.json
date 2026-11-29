@@ -1,0 +1,233 @@
+[
+  {
+    "dataset": "ADAB",
+    "variable": "STUDYID",
+    "label": "Study Identifier",
+    "class": "character",
+    "missing": 0,
+    "distinct_nonmissing": 1,
+    "levels": "",
+    "value_labels": "",
+    "_row": "STUDYID"
+  },
+  {
+    "dataset": "ADAB",
+    "variable": "USUBJID",
+    "label": "Unique Subject Identifier",
+    "class": "character",
+    "missing": 0,
+    "distinct_nonmissing": 266,
+    "levels": "",
+    "value_labels": "",
+    "_row": "USUBJID"
+  },
+  {
+    "dataset": "ADAB",
+    "variable": "ARM",
+    "label": "Description of Planned Arm",
+    "class": "factor",
+    "missing": 0,
+    "distinct_nonmissing": 2,
+    "levels": "[\"A: Drug X\",\"B: Placebo\",\"C: Combination\"]",
+    "value_labels": "",
+    "_row": "ARM"
+  },
+  {
+    "dataset": "ADAB",
+    "variable": "ACTARM",
+    "label": "Description of Actual Arm",
+    "class": "factor",
+    "missing": 0,
+    "distinct_nonmissing": 2,
+    "levels": "[\"A: Drug X\",\"B: Placebo\",\"C: Combination\"]",
+    "value_labels": "",
+    "_row": "ACTARM"
+  },
+  {
+    "dataset": "ADAB",
+    "variable": "ISTPT",
+    "label": "Planned Time Point Name",
+    "class": "factor",
+    "missing": 4788,
+    "distinct_nonmissing": 2,
+    "levels": "[\"0.5H\",\"0H - 4H\",\"1.5H\",\"12H\",\"1H\",\"2H\",\"3H\",\"4H\",\"4H - 8H\",\"8H\",\"8H - 12H\",\"Predose\",\"0H - 24H\",\"24H\"]",
+    "value_labels": "",
+    "_row": "ISTPT"
+  },
+  {
+    "dataset": "ADAB",
+    "variable": "AVAL",
+    "label": "Analysis Value",
+    "class": "numeric",
+    "missing": 710,
+    "distinct_nonmissing": 255,
+    "levels": "",
+    "value_labels": "",
+    "_row": "AVAL"
+  },
+  {
+    "dataset": "ADAB",
+    "variable": "AVALC",
+    "label": "Analysis Value (C)",
+    "class": "character",
+    "missing": 150,
+    "distinct_nonmissing": 6,
+    "levels": "",
+    "value_labels": "",
+    "_row": "AVALC"
+  },
+  {
+    "dataset": "ADAB",
+    "variable": "AVALU",
+    "label": "Analysis Value Unit",
+    "class": "factor",
+    "missing": 0,
+    "distinct_nonmissing": 3,
+    "levels": "[\"\",\"titer\",\"weeks\"]",
+    "value_labels": "",
+    "_row": "AVALU"
+  },
+  {
+    "dataset": "ADAB",
+    "variable": "PARAM",
+    "label": "Parameter",
+    "class": "factor",
+    "missing": 0,
+    "distinct_nonmissing": 22,
+    "levels": "[\"ADA interpreted per sample result\",\"Antibody titer units\",\"NAB interpreted per sample result\",\"Neutralizing Antibody titer units\",\"ADA Status of a patient\",\"Baseline\",\"Baseline, Neutralizing Antibody\",\"NAB Status of a patient\",\"Persistent ADA\",\"Transient ADA\",\"Treatment Emergent - Negative\",\"Treatment Emergent - Negative, Neutralizing Antibody\",\"Treatment Emergent - Positive\",\"Treatment Emergent - Positive, Neutralizing Antibody\",\"Treatment enhanced ADA\",\"Treatment enhanced ADA, Neutralizing Antibody\",\"Treatment induced ADA\",\"Treatment induced ADA, Neutralizing Antibody\",\"Treatment unaffected\",\"Treatment unaffected, Neutralizing Antibody\",\"ADA Duration\",\"Time to onset of ADA\"]",
+    "value_labels": "",
+    "_row": "PARAM"
+  },
+  {
+    "dataset": "ADAB",
+    "variable": "PARAMCD",
+    "label": "Parameter Code",
+    "class": "factor",
+    "missing": 0,
+    "distinct_nonmissing": 22,
+    "levels": "[\"ADADUR1\",\"ADASTAT1\",\"ADASTAT2\",\"BFLAG1\",\"BFLAG2\",\"EMERNEG1\",\"EMERNEG2\",\"EMERPOS1\",\"EMERPOS2\",\"ENHANC1\",\"ENHANC2\",\"INDUCD1\",\"INDUCD2\",\"PERSADA1\",\"R1800000\",\"R1800001\",\"RESULT1\",\"RESULT2\",\"TIMADA1\",\"TRANADA1\",\"TRUNAFF1\",\"TRUNAFF2\"]",
+    "value_labels": "",
+    "_row": "PARAMCD"
+  },
+  {
+    "dataset": "ADAB",
+    "variable": "VISIT",
+    "label": "Visit",
+    "class": "factor",
+    "missing": 4788,
+    "distinct_nonmissing": 2,
+    "levels": "[\"Day 1\",\"Day 2\"]",
+    "value_labels": "",
+    "_row": "VISIT"
+  },
+  {
+    "dataset": "ADAB",
+    "variable": "VISITDY",
+    "label": "Visit (N)",
+    "class": "integer",
+    "missing": 4788,
+    "distinct_nonmissing": 2,
+    "levels": "",
+    "value_labels": "",
+    "_row": "VISITDY"
+  },
+  {
+    "dataset": "ADAB",
+    "variable": "PARCAT1",
+    "label": "Parameter Category 1",
+    "class": "factor",
+    "missing": 0,
+    "distinct_nonmissing": 2,
+    "levels": "[\"A: Drug X Antibody\",\"A: Drug X Neutralizing Antibody\"]",
+    "value_labels": "",
+    "_row": "PARCAT1"
+  },
+  {
+    "dataset": "ADAB",
+    "variable": "ADABLPFL",
+    "label": "Baseline ADA Eval. Param-Level Flag",
+    "class": "factor",
+    "missing": 6650,
+    "distinct_nonmissing": 1,
+    "levels": "[\"Y\"]",
+    "value_labels": "",
+    "_row": "ADABLPFL"
+  },
+  {
+    "dataset": "ADAB",
+    "variable": "ADPBLPFL",
+    "label": "Post-Baseline ADA Eval. Param-Level Flag",
+    "class": "factor",
+    "missing": 6650,
+    "distinct_nonmissing": 1,
+    "levels": "[\"Y\"]",
+    "value_labels": "",
+    "_row": "ADPBLPFL"
+  },
+  {
+    "dataset": "ADAB",
+    "variable": "ABLFL",
+    "label": "Baseline Record Flag",
+    "class": "factor",
+    "missing": 5852,
+    "distinct_nonmissing": 1,
+    "levels": "[\"Y\"]",
+    "value_labels": "",
+    "_row": "ABLFL"
+  },
+  {
+    "dataset": "ADAB",
+    "variable": "RELTMU",
+    "label": "Relative Actual/Nominal Time Units",
+    "class": "factor",
+    "missing": 0,
+    "distinct_nonmissing": 1,
+    "levels": "[\"day\"]",
+    "value_labels": "",
+    "_row": "RELTMU"
+  },
+  {
+    "dataset": "ADAB",
+    "variable": "NFRLT",
+    "label": "Nom. Rel. Time from Analyte First Dose",
+    "class": "numeric",
+    "missing": 4788,
+    "distinct_nonmissing": 2,
+    "levels": "",
+    "value_labels": "",
+    "_row": "NFRLT"
+  },
+  {
+    "dataset": "ADAB",
+    "variable": "AFRLT",
+    "label": "Act. Rel. Time from Analyte First Dose",
+    "class": "numeric",
+    "missing": 4788,
+    "distinct_nonmissing": 2,
+    "levels": "",
+    "value_labels": "",
+    "_row": "AFRLT"
+  },
+  {
+    "dataset": "ADAB",
+    "variable": "NRRLT",
+    "label": "Nominal Rel. Time from Ref. Dose",
+    "class": "numeric",
+    "missing": 4788,
+    "distinct_nonmissing": 1,
+    "levels": "",
+    "value_labels": "",
+    "_row": "NRRLT"
+  },
+  {
+    "dataset": "ADAB",
+    "variable": "ARRLT",
+    "label": "Actual Rel. Time from Ref. Dose",
+    "class": "numeric",
+    "missing": 4788,
+    "distinct_nonmissing": 1,
+    "levels": "",
+    "value_labels": "",
+    "_row": "ARRLT"
+  }
+]
