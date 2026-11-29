@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import shutil
 import secrets
 import socket
 import subprocess
@@ -30,10 +31,15 @@ class Manager:
         self.generation = ""
         self.rscript = os.environ.get("RSCRIPT_PATH")
         if not self.rscript:
-            paths = sorted(Path("C:/Program Files/R").glob("*/bin/Rscript.exe"),reverse=True)
-            if not paths:
-                raise RuntimeError("Rscript not found. Set RSCRIPT_PATH.")
-            self.rscript = str(paths[0])
+            self.rscript = shutil.which("Rscript")
+        if not self.rscript:
+            roots = [Path(os.environ.get("ProgramFiles", "C:/Program Files")) / "R",
+                     Path(os.environ.get("LOCALAPPDATA", "")) / "Programs" / "R"]
+            paths = [p for root in roots if root.is_dir() for p in root.glob("**/Rscript.exe")]
+            if paths:
+                self.rscript = str(sorted(paths, reverse=True)[0])
+        if not self.rscript or not Path(self.rscript).is_file():
+            raise RuntimeError("Rscript.exe not found. Install R or set RSCRIPT_PATH to its full path.")
 
     def preflight(self):
         try:

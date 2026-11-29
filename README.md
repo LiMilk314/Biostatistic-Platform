@@ -6,7 +6,7 @@
 
 ## 启动
 
-Windows 用户可双击 [`start-platform.cmd`](start-platform.cmd)：它运行 `start.ps1`，等待服务就绪，再用默认浏览器打开 <http://127.0.0.1:8050>。请保持 PowerShell 服务窗口打开。也可以在项目目录手动运行 `.\start.ps1`。
+Windows 用户可双击 [`start-platform.cmd`](start-platform.cmd)：它先查找完整 Python 和 Rscript；找不到时依次提示输入 `python.exe`、`Rscript.exe` 的完整路径，并将选择保存在本机 `runtime/launcher-paths.json`。随后运行 `start.ps1`，等待服务就绪，再用默认浏览器打开 <http://127.0.0.1:8050>。请保持 PowerShell 服务窗口打开。也可以在项目目录手动运行 `.\start.ps1`。
 
 新电脑须先安装 Python（包含 pip）和 R。首次双击启动时会自动运行 `install.ps1`，在本机创建 `.venv` 并将依赖安装到 `.venv` 和 `.r-library`；首次安装需要网络，可能耗时数分钟。若 R 不在 `C:\Program Files\R`，设置 `RSCRIPT_PATH` 为 `Rscript.exe` 的完整路径。Dash、R API、服务管理器分别使用本机端口 8050、8000、8051；日志位于 `runtime`。
 
