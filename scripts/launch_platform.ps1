@@ -12,7 +12,7 @@ $service = Start-Process -FilePath 'powershell.exe' `
     -ArgumentList @('-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', ('"' + $startScript + '"')) `
     -WorkingDirectory $projectRoot -WindowStyle Normal -PassThru
 
-for ($attempt = 0; $attempt -lt 120; $attempt++) {
+for ($attempt = 0; $attempt -lt 2400; $attempt++) {
     try {
         $response = Invoke-RestMethod -Uri "$url/local/ready" -TimeoutSec 2
         if ($response.ready) {
@@ -28,4 +28,4 @@ for ($attempt = 0; $attempt -lt 120; $attempt++) {
     Start-Sleep -Milliseconds 500
 }
 
-throw 'The service did not become ready within 60 seconds. Check the service window and runtime logs.'
+throw 'The service did not become ready. Check the service window and runtime logs.'

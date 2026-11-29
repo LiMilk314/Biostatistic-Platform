@@ -8,7 +8,7 @@ A local, single-user clinical trial statistics prototype. The app opens in Engli
 
 On Windows, double-click [`start-platform.cmd`](start-platform.cmd). It runs `start.ps1`, waits for the services, and opens <http://127.0.0.1:8050> in the default browser. Keep the PowerShell service window open. Alternatively, run `.\start.ps1` from the project directory.
 
-On a new computer, run `install.ps1` to install dependencies into `.venv` and `.r-library`. If R is outside `C:\Program Files\R`, set `RSCRIPT_PATH` to the full path of `Rscript.exe`. Dash, the R API, and the service manager use local ports 8050, 8000, and 8051. Logs are in `runtime`.
+On a new computer, install Python (including pip) and R first. On the first launch, `install.ps1` runs automatically, creates a local `.venv`, and installs dependencies into `.venv` and `.r-library`. This requires internet access and may take several minutes. If R is outside `C:\Program Files\R`, set `RSCRIPT_PATH` to the full path of `Rscript.exe`. Dash, the R API, and the service manager use local ports 8050, 8000, and 8051. Logs are in `runtime`.
 
 ## Architecture
 
