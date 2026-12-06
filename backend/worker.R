@@ -36,7 +36,7 @@ tryCatch({
     if(ncol(tab)>1) ft <- align(ft,j=2:ncol(tab),align="center",part="all")
     ft <- width(ft,j=1,width=2.5)
     if(ncol(tab)>1) ft <- width(ft,j=2:ncol(tab),width=6.5/(ncol(tab)-1))
-    ft <- set_table_properties(ft,layout="fixed",opts_word=list(repeat_headers=TRUE,split=FALSE))
+    ft <- set_table_properties(ft,layout="fixed",opts_word=list(split=FALSE))
     doc <- read_docx()
     doc <- body_set_default_section(doc,prop_section(page_size=page_size(orient="landscape"),page_margins=page_mar(top=.7,bottom=.7,left=.7,right=.7)))
     doc <- body_add_par(doc,result$title,style="heading 1")
@@ -65,7 +65,7 @@ tryCatch({
   ft <- align(ft,j=2:ncol(tab),align="center",part="all")
   ft <- width(ft,j=1,width=2.2)
   ft <- width(ft,j=2:ncol(tab),width=6.8/(ncol(tab)-1))
-  ft <- set_table_properties(ft,layout="fixed",opts_word=list(repeat_headers=TRUE,split=FALSE))
+  ft <- set_table_properties(ft,layout="fixed",opts_word=list(split=FALSE))
   doc <- read_docx()
   doc <- body_set_default_section(doc,prop_section(page_size=page_size(orient="landscape"),page_margins=page_mar(top=.7,bottom=.7,left=.7,right=.7)))
   doc <- body_add_par(doc,cfg$title,style="heading 1")
@@ -73,4 +73,9 @@ tryCatch({
   doc <- body_add_par(doc,result$footnote)
   print(doc,target=file.path(job,"baseline.docx"))
   write_json(result,file.path(job,"result.json"),auto_unbox=TRUE,pretty=TRUE)
-},error=function(e) write_json(error_payload(e),file.path(job,"error.json"),auto_unbox=TRUE))
+},error=function(e) {
+  diagnostic <- paste0("R error: ",conditionMessage(e),"\n",
+                       if(!is.null(conditionCall(e))) paste0("Call: ",deparse(conditionCall(e)),collapse="\n") else "")
+  writeLines(enc2utf8(diagnostic),file.path(job,"diagnostic.log"),useBytes=TRUE)
+  write_json(error_payload(e),file.path(job,"error.json"),auto_unbox=TRUE)
+})

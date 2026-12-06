@@ -56,6 +56,17 @@ class Manager:
             cwd=ROOT,env=env,capture_output=True,creationflags=NO_WINDOW,timeout=15)
         if check.returncode:
             raise ValueError("R 文件语法检查失败，请修复后重试："+check.stderr.decode("utf-8",errors="replace")[:600])
+        packages = ("plumber", "jsonlite", "processx", "digest", "haven", "flextable", "officer", "survival")
+        package_list = ",".join(f"'{package}'" for package in packages)
+        package_check = subprocess.run(
+            [self.rscript, "--vanilla", "-e",
+             f".libPaths(c(normalizePath('.r-library'),.libPaths())); p<-c({package_list}); cat(p[!vapply(p,requireNamespace,logical(1),quietly=TRUE)],sep=',')"],
+            cwd=ROOT,env=env,capture_output=True,creationflags=NO_WINDOW,timeout=30)
+        if package_check.returncode:
+            raise RuntimeError("无法检查 R 依赖："+package_check.stderr.decode("utf-8",errors="replace")[:400])
+        missing = package_check.stdout.decode("utf-8",errors="replace").strip()
+        if missing:
+            raise RuntimeError(f"缺少 R 依赖：{missing}。请运行 install.ps1 后重新启动。")
 
     def stop(self):
         for process, logfiles in reversed(self.children):
