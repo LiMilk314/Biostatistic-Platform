@@ -16,6 +16,7 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / "runtime"
+TEMP_DIR = RUNTIME / "temp"
 PROJECT = hashlib.sha256(str(ROOT).encode()).hexdigest()
 URL = "http://127.0.0.1:8051"
 NO_WINDOW = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
@@ -42,12 +43,14 @@ class Manager:
             raise RuntimeError("Rscript.exe not found. Install R or set RSCRIPT_PATH to its full path.")
 
     def preflight(self):
+        TEMP_DIR.mkdir(parents=True, exist_ok=True)
         try:
             for path in [ROOT/"app.py",ROOT/"variable_labels.py",ROOT/"variable_picker.py",ROOT/"survival_ui.py",ROOT/"ae_ui.py",ROOT/"dose_ui.py"]:
                 compile(path.read_text(encoding="utf-8-sig"),str(path),"exec")
         except SyntaxError as e:
             raise ValueError(f"Python 语法错误：{Path(e.filename).name} 第 {e.lineno} 行：{e.msg}。请保存修正后重试。")
-        env = dict(os.environ,LC_ALL="English_United States.utf8")
+        env = dict(os.environ,LC_ALL="English_United States.utf8",
+                   TEMP=str(TEMP_DIR),TMP=str(TEMP_DIR),TMPDIR=str(TEMP_DIR))
         check = subprocess.run([self.rscript,"--vanilla","-e",
             "for(f in list.files('backend',pattern='[.]R$',full.names=TRUE)) parse(f,encoding='UTF-8')"],
             cwd=ROOT,env=env,capture_output=True,creationflags=NO_WINDOW,timeout=15)
@@ -75,13 +78,15 @@ class Manager:
             time.sleep(.1)
 
     def start(self,generation):
+        TEMP_DIR.mkdir(parents=True, exist_ok=True)
         for port in (8000,8050):
             with socket.socket() as s:
                 s.settimeout(.15)
                 if s.connect_ex(("127.0.0.1",port))==0:
                     raise RuntimeError(f"端口 {port} 被未受管理的服务占用，请先停止旧服务。")
         env = dict(os.environ,LC_ALL="English_United States.utf8",
-                   SERVICE_MANAGER_TOKEN=self.token,SERVICE_GENERATION=generation)
+                   SERVICE_MANAGER_TOKEN=self.token,SERVICE_GENERATION=generation,
+                   TEMP=str(TEMP_DIR),TMP=str(TEMP_DIR),TMPDIR=str(TEMP_DIR))
         for name,cmd in [
             ("api",[self.rscript,"--vanilla",str(ROOT/"backend/api.R")]),
             ("dash",[sys.executable,str(ROOT/"app.py")])]:
